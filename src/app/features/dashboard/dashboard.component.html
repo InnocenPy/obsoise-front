@@ -1,0 +1,67 @@
+<section class="dashboard" aria-labelledby="dashboard-title">
+  <header class="dashboard__intro">
+    <p class="dashboard__kicker">Observatoire de la base OISE · {{ annee }}</p>
+    <h1 id="dashboard-title">{{ titre }}</h1>
+    <p class="dashboard__lead">{{ sousTitre }}</p>
+    <p class="dashboard__note">{{ mentionDonnees }}</p>
+  </header>
+
+  <div class="kpi-grid" role="list">
+    @for (carte of cartes; track carte.code) {
+      <article
+        class="kpi-card"
+        role="listitem"
+        [class.kpi-card--bon]="carte.appreciation === 'BON' && carte.montrerAppreciation"
+        [class.kpi-card--moyen]="carte.appreciation === 'MOYEN' && carte.montrerAppreciation"
+        [class.kpi-card--faible]="carte.appreciation === 'FAIBLE' && carte.montrerAppreciation"
+      >
+        <h2 class="kpi-card__label">{{ carte.libelle }}</h2>
+        <p class="kpi-card__value">{{ carte.valeurAffichee }}</p>
+        @if (carte.montrerAppreciation) {
+          <p class="kpi-card__status">
+            <span class="badge" [attr.data-appreciation]="carte.appreciation">
+              {{ carte.appreciationLibelle }}
+            </span>
+          </p>
+        }
+      </article>
+    }
+  </div>
+
+  <section class="rates" aria-labelledby="rates-title">
+    <h2 id="rates-title">Taux de tenue des sessions par région</h2>
+    <p class="rates__hint">
+      Indicateur TX_SESSIONS · seuils : Bon ≥ 80&nbsp;%, Moyen ≥ 50&nbsp;%, Faible en dessous.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">
+          Taux fictifs de tenue des sessions ordinaires par région en {{ annee }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Région</th>
+            <th scope="col">Code</th>
+            <th scope="col">Taux</th>
+            <th scope="col">Appréciation</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (ligne of lignesRegions; track ligne.territoireCode) {
+            <tr>
+              <th scope="row">{{ ligne.territoireNom }}</th>
+              <td>{{ ligne.territoireCode }}</td>
+              <td>{{ ligne.tauxAffiche }}</td>
+              <td>
+                <span class="badge" [attr.data-appreciation]="ligne.appreciation">
+                  {{ ligne.appreciationLibelle }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>
