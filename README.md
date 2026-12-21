@@ -3,56 +3,56 @@
 Frontend Angular du projet fil rouge de la formation DGCT
 « Développer des applications web avec Angular ».
 
-Ce dépôt correspond au livrable de l’**atelier pratique 1 : Initialiser ObsOISE**.
+Ce dépôt est le corrigé de l’**atelier pratique 1 : Initialiser ObsOISE**.
 
-## Prérequis
+## Pendant la formation
 
-- Node.js LTS (22.x utilisé ici)
-- npm
-- Angular CLI (fourni en dépendance du projet)
+On reconstruit le projet ensemble, étape par étape. Le guide de séance est ici :
 
-## Démarrer
+**[docs/atelier-01-initialiser-obsoise.md](docs/atelier-01-initialiser-obsoise.md)**
+
+Il contient le minutage (70 minutes), les commandes, les contrats TypeScript, la revue de code et le premier commit. Ce dossier sert de corrigé si un participant bloque.
+
+## Lancer le corrigé
+
+Prérequis : Node.js LTS, npm, Git. Angular CLI 19 est fourni avec le projet.
 
 ```bash
 cd C:\Users\DIAKITE\programming\formation\ObsOISE
 npm start
 ```
 
-Puis ouvrir [http://localhost:4200](http://localhost:4200).
-L’application redirige vers `/tableau-de-bord`.
-
-Autres commandes utiles :
+Ouvrir [http://localhost:4200](http://localhost:4200). L’adresse `/` redirige vers `/tableau-de-bord`.
 
 ```bash
 npm run build
 npm test
 ```
 
-## Structure
+## Ce que l’écran montre
 
-```
+Données fictives de 2024, en attendant l’API :
+
+- 841 collectivités territoriales ;
+- 57,4 % de sessions tenues (appréciation Moyen) ;
+- 71,0 % de comptes administratifs adoptés au 31 mars ;
+- 84,0 % de complétude des données ;
+- le taux `TX_SESSIONS` des 20 régions. Sikasso est à 2,0 %, comme dans l’exemple du cours.
+
+Les effectifs par région viennent de l’édition OISE. Les taux, eux, sont fictifs.
+
+## Où regarder dans le code
+
+```text
 src/app/
-  core/                 modèles TypeScript (et plus tard services transverses)
-    models/
-      collectivite.model.ts
-      indicateur-valeur.model.ts
-      page-response.model.ts
-  shared/               utilitaires d’affichage réutilisables
-  features/
-    dashboard/          premier écran : cartes + tableau régional
+  core/models/          IndicateurValeur, Collectivite, PageResponse<T>
+  shared/format.ts      affichage français des nombres et des appréciations
+  features/dashboard/   premier écran
+  app.routes.ts         redirection vers le tableau de bord
 ```
 
-## Livrable de l’atelier 1
+Le template n’effectue aucun calcul. Les seuils (Bon ≥ 80 %, Moyen ≥ 50 %) et la moyenne nationale sont dans `features/dashboard/dashboard.data.ts`.
 
-- Projet Angular standalone, avec routage et SCSS
-- Dossiers `core`, `shared` et `features/dashboard`
-- Tableau de bord : titre, quatre cartes d’indicateurs statiques, tableau fictif des taux par région
-- Interfaces `IndicateurValeur`, `Collectivite` et `PageResponse<T>`
-- Aucune logique métier dans le template : formatage et libellés préparés dans la classe
+## Suite du cours
 
-Les chiffres du tableau de bord sont fictifs. Les effectifs de collectivités par région reprennent l’édition OISE (841 CT).
-L’API NestJS sera branchée lors des ateliers suivants.
-
-## Prochaine étape
-
-Atelier 2 : liste et détail des collectivités (`CollectiviteListComponent`, `KpiCardComponent`, `CollectiviteService`).
+L’atelier 2 ajoute la liste des collectivités, les cartes réutilisables et un service de données locales.
